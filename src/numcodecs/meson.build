@@ -183,7 +183,9 @@ else
   endif
 
   # --- Vendored blosc ---
-  blosc_dep = dependency('blosc', required: get_option('system_blosc'))
+  # blosc_cbuffer_validate() was added in C-Blosc 1.16.0; reject older system libraries so
+  # that 'auto' falls back to the vendored copy.
+  blosc_dep = dependency('blosc', version: '>=1.16.0', required: get_option('system_blosc'))
 
   if not blosc_dep.found()
     # --- Vendored zlib ---
